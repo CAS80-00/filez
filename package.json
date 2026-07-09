@@ -7,14 +7,15 @@
   "scripts": {
     "start": "node --env-file=.env server.js",
     "dev": "node --watch --env-file=.env server.js",
-    "test": "vitest",
-    "test:database": "vitest database",
-    "test:server": "vitest server",
+    "test": "node --env-file=.env node_modules/vitest/vitest.mjs",
+    "test:database": "node --env-file=.env node_modules/vitest/vitest.mjs database",
+    "test:server": "node --env-file=.env node_modules/vitest/vitest.mjs server",
     "db:schema": "psql -d filez -f db/schema.sql",
     "db:seed": "node --env-file=.env db/seed.js",
     "db:reset": "npm run db:schema && npm run db:seed"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
     "express": "^5.1.0",
     "pg": "^8.14.1"
   },

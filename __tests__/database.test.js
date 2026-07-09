@@ -1,8 +1,10 @@
 import db from "#db/client";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { seed } from "../db/seed.js";
 
 beforeAll(async () => {
   await db.connect();
+  await seed();
 });
 afterAll(async () => {
   await db.end();
